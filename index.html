@@ -1,13 +1,28 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نَشمي — FarmBot Control</title>
+<title>Farm Bot — Control</title>
 <style>
-:root{--red:#b71c1c;--white:#fff;--glass:rgba(0,0,0,0.45);}
-html,body{height:100%;margin:0;font-family:Tahoma,Arial,sans-serif;direction:rtl;background:var(--red);color:var(--white);}
-body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle, rgba(0,0,0,0.9) 0 18px, transparent 20px);background-size:90px 90px;opacity:0.28;pointer-events:none;}
+:root{
+  --red:#b71c1c;
+  --white:#fff;
+  --glass:rgba(0,0,0,0.45);
+}
+
+/* الخلفية */
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  direction:rtl;
+  background: url("farmbot-bg.jpg") no-repeat center center fixed;
+  background-size: contain;
+  background-color:#00c4cc;
+  color:var(--white);
+}
+body::before{content:"";position:fixed;inset:0;opacity:0.35;pointer-events:none;}
 
 /* Cards & Panels */
 .card,.panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;background:var(--glass);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,0.5);text-align:center;width:360px;max-width:92%;}
@@ -15,7 +30,7 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
 
 /* Inputs & Buttons */
 input[type=password]{width:100%;padding:10px;border-radius:8px;border:none;background: rgba(255,255,255,0.08);color:var(--white);}
-button{padding:10px 14px;border:none;border-radius:10px;background:var(--white);color:var(--red);font-weight:700;cursor:pointer;}
+button{padding:10px 14px;border:none;border-radius:10px;font-weight:700;cursor:pointer;}
 button:disabled{background:#bfbfbf;color:#666;cursor:not-allowed;}
 
 /* Car Controls */
@@ -30,7 +45,9 @@ button:disabled{background:#bfbfbf;color:#666;cursor:not-allowed;}
 iframe{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.06);}
 
 /* Robot Name */
-#robotName{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:4;background:var(--glass);padding:6px 14px;border-radius:10px;font-weight:700;display:none;}
+#robotName{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:4;background:var(--glass);padding:6px 14px;border-radius:10px;font-weight:700;display:none;font-size:22px;}
+#robotName span:first-child{color:yellow;font-weight:900;text-shadow:1px 1px 2px #000;}
+#robotName span:last-child{color:limegreen;font-weight:900;text-shadow:1px 1px 2px #000;}
 
 /* Corner Buttons */
 .cornerBtn{position:fixed;z-index:5;padding:10px 12px;border-radius:10px;font-weight:700;background:var(--white);color:var(--red);cursor:pointer;display:none;}
@@ -39,6 +56,34 @@ iframe{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.06);}
 #helpBtn{bottom:10px;right:10px;}
 #exitBtn{bottom:10px;left:10px;}
 
+/* Power Button */
+.power-on{
+  background: limegreen !important;
+  color: #fff !important;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 1px 1px 2px #000;
+}
+.power-off{
+  background: yellow !important;
+  color: #000 !important;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 1px 1px 2px #000;
+}
+
 /* Center wrapper for buttons */
 .centerBtnWrapper{display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
 </style>
@@ -46,41 +91,41 @@ iframe{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.06);}
 <body>
 
 <!-- Robot Name -->
-<div id="robotName">نَشمي</div>
+<div id="robotName"><span>FARM</span> <span>BOT</span></div>
 
 <!-- Corner Buttons -->
 <button id="langBtn" class="cornerBtn">EN</button>
-<button id="powerBtn" class="cornerBtn">تشغيل</button>
-<button id="helpBtn" class="cornerBtn">تعليمات</button>
+<button id="powerBtn" class="cornerBtn power-on">ON</button>
+<button id="helpBtn" class="cornerBtn">Help</button>
 <button id="exitBtn" class="cornerBtn">Exit</button>
 
 <!-- Login -->
 <div id="loginCard" class="card">
-  <h2 id="lblEnter">أدخل الكود</h2>
-  <input id="inpCode" type="password" placeholder="أدخل الرمز">
+  <h2 id="lblEnter">Enter Code</h2>
+  <input id="inpCode" type="password" placeholder="Enter code">
   <div class="centerBtnWrapper">
-    <button id="btnLogin">دخول</button>
+    <button id="btnLogin">Login</button>
   </div>
 </div>
 
 <!-- Main Menu -->
 <div id="mainMenu" class="card hidden">
-  <h3 id="menuTitle">قائمة التحكم</h3>
+  <h3 id="menuTitle">Control Menu</h3>
   <div style="display:flex;flex-direction:column;gap:12px;">
-    <button id="btnAutonomous">الوضع الذاتي</button>
-    <button id="btnRemote">التحكم عن بُعد</button>
+    <button id="btnAutonomous">Autonomous</button>
+    <button id="btnRemote">Remote Control</button>
   </div>
 </div>
 
 <!-- Autonomous Panel -->
 <div id="autoPanel" class="panel hidden">
-  <h3 id="autoTitle">الوضع الذاتي</h3>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-    <button id="btnFiles">الملفات</button>
-    <button id="btnAutoCam">رؤية الكاميرا</button>
+  <h3 id="autoTitle">Autonomous Mode</h3>
+  <div class="centerBtnWrapper">
+    <button id="btnFiles">Files</button>
+    <button id="btnAutoCam">Camera View</button>
   </div>
   <div id="filesArea" class="hidden" style="margin-top:12px;">
-    <div style="font-size:14px;margin-bottom:8px">صور تجريبية:</div>
+    <div style="font-size:14px;margin-bottom:8px">Test Images:</div>
     <div id="imagesWrap" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"></div>
   </div>
   <div id="autoCamArea" class="hidden" style="margin-top:12px;">
@@ -90,23 +135,23 @@ iframe{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.06);}
 
 <!-- Remote Control Panel -->
 <div id="remotePanel" class="panel hidden">
-  <h3 id="remoteTitle">التحكم عن بُعد</h3>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-    <button id="btnCar">السيارة</button>
-    <button id="btnArm">ذراع التحكم</button>
+  <h3 id="remoteTitle">Remote Control</h3>
+  <div class="centerBtnWrapper">
+    <button id="btnCar">Car</button>
+    <button id="btnArm">Arm</button>
   </div>
 </div>
 
 <!-- Car Panel -->
 <div id="carPanel" class="panel hidden">
-  <h3 id="carTitle">السيارة</h3>
+  <h3 id="carTitle">Car</h3>
   <div class="driveGrid">
-    <button id="btnF" disabled>أمام</button>
-    <button id="btnB" disabled>خلف</button>
-    <button id="btnL" disabled>يسار</button>
-    <button id="btnR" disabled>يمين</button>
+    <button id="btnF" disabled>Forward</button>
+    <button id="btnB" disabled>Backward</button>
+    <button id="btnL" disabled>Left</button>
+    <button id="btnR" disabled>Right</button>
   </div>
-  <button id="btnCarCam" style="margin-top:6px;">كاميرا</button>
+  <button id="btnCarCam" style="margin-top:6px;">Camera</button>
   <div id="carCamArea" class="hidden" style="margin-top:12px;">
     <iframe id="camViewCar" src="" frameborder="0" style="height:220px;"></iframe>
   </div>
@@ -114,35 +159,35 @@ iframe{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,0.06);}
 
 <!-- Arm Panel -->
 <div id="armPanel" class="panel hidden">
-  <h3 id="armTitle">الذراع</h3>
+  <h3 id="armTitle">Arm</h3>
   <div class="servoRow">
-    <label>قاعدة الذراع يمين/يسار</label>
+    <label>Base R/L</label>
     <button id="armBaseR" disabled>+</button>
     <button id="armBaseL" disabled>-</button>
   </div>
   <div class="servoRow">
-    <label>رفع/خفض الذراع</label>
+    <label>Up/Down</label>
     <button id="armUp" disabled>+</button>
     <button id="armDown" disabled>-</button>
   </div>
   <div class="servoRow">
-    <label>قدم الذراع للأمام/للخلف</label>
+    <label>Forward/Backward</label>
     <button id="armForward" disabled>+</button>
     <button id="armBackward" disabled>-</button>
   </div>
   <div class="servoRow">
-    <label>مسكة الذراع</label>
-    <button id="armGrab" disabled>فتح</button>
-    <button id="armRelease" disabled>إغلاق</button>
+    <label>Grab</label>
+    <button id="armGrab" disabled>Open</button>
+    <button id="armRelease" disabled>Close</button>
   </div>
-  <button id="btnArmCam" style="margin-top:6px;">كاميرا</button>
+  <button id="btnArmCam" style="margin-top:6px;">Camera</button>
   <div id="armCamArea" class="hidden" style="margin-top:12px;">
     <iframe id="camViewArm" src="" frameborder="0" style="height:220px;"></iframe>
   </div>
 </div>
 
 <script>
-let lang="ar";
+let lang="en";
 const code="321456";
 const loginCard=document.getElementById('loginCard');
 const mainMenu=document.getElementById('mainMenu');
@@ -157,14 +202,17 @@ const helpBtn=document.getElementById('helpBtn');
 const robotName=document.getElementById('robotName');
 const inpCode=document.getElementById('inpCode');
 let stack=[];
-let isPower=false;
+let isPower=true;
 let ipCar="192.168.1.100"; 
 let ipCam="192.168.1.101";
+
+// بداية: إخفاء زر التشغيل قبل تسجيل الدخول
+powerBtn.style.display="none";
 
 // ===== دوال اللغة =====
 function updateLanguage(){
   if(lang=="ar"){
-    robotName.innerText="نَشمي";
+    robotName.innerHTML="<span>FARM</span> <span>BOT</span>";
     document.getElementById('lblEnter').innerText="أدخل الكود";
     document.getElementById('btnLogin').innerText="دخول";
     document.getElementById('menuTitle').innerText="قائمة التحكم";
@@ -181,17 +229,17 @@ function updateLanguage(){
     langBtn.innerText="EN";
     helpBtn.innerText="تعليمات";
     powerBtn.innerText=isPower?"ايقاف":"تشغيل";
-    exitBtn.innerText="Exit";
+    exitBtn.innerText="خروج";
     document.getElementById('btnCarCam').innerText="كاميرا";
     document.getElementById('btnArmCam').innerText="كاميرا";
   } else {
-    robotName.innerText="Nashmi";
+    robotName.innerHTML="<span>FARM</span> <span>BOT</span>";
     document.getElementById('lblEnter').innerText="Enter Code";
     document.getElementById('btnLogin').innerText="Login";
     document.getElementById('menuTitle').innerText="Control Menu";
     document.getElementById('btnAutonomous').innerText="Autonomous";
     document.getElementById('btnRemote').innerText="Remote Control";
-    document.getElementById('autoTitle').innerText="Autonomous";
+    document.getElementById('autoTitle').innerText="Autonomous Mode";
     document.getElementById('btnFiles').innerText="Files";
     document.getElementById('btnAutoCam').innerText="Camera View";
     document.getElementById('remoteTitle').innerText="Remote Control";
@@ -220,6 +268,7 @@ document.getElementById('btnLogin').addEventListener('click',()=>{
   } else {alert(lang=="ar"?"الكود خاطئ":"Wrong code");}
 });
 
+// Main Menu Buttons
 document.getElementById('btnAutonomous').addEventListener('click',()=>{
   if(isPower){mainMenu.classList.add('hidden'); autoPanel.classList.remove('hidden'); stack.push(mainMenu);}
   else alert(lang=="ar"?"اضغط تشغيل أولاً":"Press Power first");
@@ -228,22 +277,28 @@ document.getElementById('btnRemote').addEventListener('click',()=>{
   if(isPower){mainMenu.classList.add('hidden'); remotePanel.classList.remove('hidden'); stack.push(mainMenu);}
   else alert(lang=="ar"?"اضغط تشغيل أولاً":"Press Power first");
 });
+
+// Exit button
 exitBtn.addEventListener('click',()=>{
-  if(stack.length>0){ const prev=stack.pop(); [autoPanel,remotePanel,carPanel,armPanel,mainMenu].forEach(p=>p.classList.add('hidden')); prev.classList.remove('hidden'); }
+  if(stack.length>0){ 
+    const prev=stack.pop(); 
+    [autoPanel,remotePanel,carPanel,armPanel,mainMenu].forEach(p=>p.classList.add('hidden')); 
+    prev.classList.remove('hidden'); 
+  }
 });
 
-// الوضع الذاتي
+// Autonomous Panel
 document.getElementById('btnFiles').addEventListener('click',()=>document.getElementById('filesArea').classList.toggle('hidden'));
 document.getElementById('btnAutoCam').addEventListener('click',()=>{
   document.getElementById('autoCamArea').classList.toggle('hidden');
   document.getElementById('camViewAuto').src=`http://${ipCam}/stream`;
 });
 
-// التحكم عن بعد
+// Remote Panel
 document.getElementById('btnCar').addEventListener('click',()=>{remotePanel.classList.add('hidden'); carPanel.classList.remove('hidden'); stack.push(remotePanel);});
 document.getElementById('btnArm').addEventListener('click',()=>{remotePanel.classList.add('hidden'); armPanel.classList.remove('hidden'); stack.push(remotePanel);});
 
-// تشغيل/ايقاف
+// Power Button
 powerBtn.addEventListener('click',()=>{
   const btns=[...document.querySelectorAll('#carPanel button, #armPanel button')];
   isPower=!isPower;
@@ -251,7 +306,7 @@ powerBtn.addEventListener('click',()=>{
   btns.forEach(b=>b.disabled=!isPower);
 });
 
-// أزرار السيارة
+// Car Buttons
 ['btnF','btnB','btnL','btnR'].forEach(id=>{
   const btn=document.getElementById(id);
   btn.addEventListener('mousedown',()=>sendCommand(ipCar,id));
@@ -259,7 +314,7 @@ powerBtn.addEventListener('click',()=>{
   btn.addEventListener('mouseleave',()=>sendCommand(ipCar,'stop'));
 });
 
-// أزرار الذراع
+// Arm Buttons
 ['armBaseR','armBaseL','armUp','armDown','armForward','armBackward','armGrab','armRelease'].forEach(id=>{
   const btn=document.getElementById(id);
   btn.addEventListener('mousedown',()=>sendCommand(ipCar,id));
@@ -267,7 +322,7 @@ powerBtn.addEventListener('click',()=>{
   btn.addEventListener('mouseleave',()=>sendCommand(ipCar,'stop'));
 });
 
-// كاميرات السيارة والذراع
+// Cameras
 document.getElementById('btnCarCam').addEventListener('click',()=>{document.getElementById('carCamArea').classList.toggle('hidden');document.getElementById('camViewCar').src=`http://${ipCam}/stream`;});
 document.getElementById('btnArmCam').addEventListener('click',()=>{document.getElementById('armCamArea').classList.toggle('hidden');document.getElementById('camViewArm').src=`http://${ipCam}/stream`;});
 
